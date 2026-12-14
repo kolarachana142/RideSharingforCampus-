@@ -7,5 +7,11 @@ sealed class AppRoutes(val route: String) {
     object Register : AppRoutes("register_route")
     object ForgotPassword : AppRoutes("forgot_password")
 
+    object OfferRide : AppRoutes("offer_ride")
+    object MyRides : AppRoutes("my_rides")
+
+    object MyBookings : AppRoutes("my_bookings")
+    object SavedRoute : AppRoutes("savedRoutes")
+
 
 }

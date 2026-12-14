@@ -39,6 +39,13 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import app.ridesharing.s3652744.managerides.AvailableRidesScreen
+import app.ridesharing.s3652744.managerides.MyBookingsScreen
+import app.ridesharing.s3652744.managerides.MyRidesScreen
+import app.ridesharing.s3652744.managerides.OfferRideScreen
+import app.ridesharing.s3652744.managerides.RideDetailsScreen
+import app.ridesharing.s3652744.managerides.RideRequestsScreen
+import app.ridesharing.s3652744.managerides.SavedRoutesScreen
 import app.ridesharing.s3652744.ui.theme.BackgroundColor
 import app.ridesharing.s3652744.ui.theme.RideSharingTheme
 import kotlinx.coroutines.delay
@@ -61,6 +68,8 @@ class MainActivity : ComponentActivity() {
 fun AppNavGraph() {
     val navController = rememberNavController()
 
+    val userId="user1@gmail.com"
+
     NavHost(
         navController = navController,
         startDestination = AppRoutes.Splash.route
@@ -78,7 +87,122 @@ fun AppNavGraph() {
         }
 
         composable(AppRoutes.Home.route) {
-            CampusRideHomeScreen()
+//            CampusRideHomeScreen()
+
+            CampusRideHomeScreen(
+                onFindRide = { pickup, destination, date->
+                    navController.currentBackStackEntry?.savedStateHandle?.apply {
+                        set("searchPickup", pickup)
+                        set("searchDestination", destination)
+                        set("searchDate", date)
+                    }
+                    navController.navigate("availableRides")
+                },
+                onOfferRide = {
+                    // Connect to offer ride when its destination is added.
+//                    navController.navigate(AppRoutes.OfferRide.route)
+                    navController.navigate(AppRoutes.OfferRide.route)
+
+                },
+                onMyRides = {
+                    // Connect to My Rides when its destination is added.
+                    navController.navigate(AppRoutes.MyRides.route)
+                },
+                onMyBookings = {
+                    navController.navigate(AppRoutes.MyBookings.route)
+                },
+                onSavedRoutes = {
+                    // Connect to saved routes when its destination is added.
+                    navController.navigate(AppRoutes.SavedRoute.route)
+
+                },
+                onRideClick = { ride ->
+                    // Connect to ride details when its destination is added.
+                }
+            )
+        }
+
+
+        composable(AppRoutes.SavedRoute.route) {
+            SavedRoutesScreen(
+                userId = userId,
+                onBack = { navController.popBackStack() },
+                onFindRides = { pickup, destination, date ->
+                    navController.currentBackStackEntry?.savedStateHandle?.apply {
+                        set("searchPickup", pickup)
+                        set("searchDestination", destination)
+                        set("searchDate", date)
+                    }
+                    navController.navigate("availableRides")
+                }
+            )
+        }
+
+        composable(AppRoutes.MyBookings.route) {
+            MyBookingsScreen(
+                userId = userId,
+                onBack = { navController.popBackStack() },
+                onRideClick = { rideId ->
+                    navController.navigate("rideDetails/$rideId")
+                }
+            )
+        }
+
+        composable("availableRides") {
+            val search = navController.previousBackStackEntry?.savedStateHandle
+
+            AvailableRidesScreen(
+                pickup = search?.get<String>("searchPickup").orEmpty(),
+                destination = search?.get<String>("searchDestination").orEmpty(),
+                travelDate = search?.get<String>("searchDate").orEmpty(),
+                onBack = { navController.popBackStack() },
+                onRideClick = { rideId ->
+                    navController.navigate("rideDetails/$rideId")
+                }
+            )
+        }
+
+        composable("rideRequests/{rideId}") { entry ->
+            RideRequestsScreen(
+                rideId = entry.arguments?.getString("rideId").orEmpty(),
+                userId = userId,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppRoutes.OfferRide.route) {
+            OfferRideScreen(
+                onBack = {
+                    navController.popBackStack()
+                },
+                onRidePublished = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(AppRoutes.MyRides.route) {
+            MyRidesScreen(
+                onBack = {
+                    navController.popBackStack()
+                },
+                onRideClick={rideId->
+                    navController.navigate("rideDetails/$rideId")
+
+                }
+            )
+        }
+
+        composable("rideDetails/{rideId}") { entry ->
+            val rideId = entry.arguments?.getString("rideId").orEmpty()
+
+            RideDetailsScreen(
+                rideId = rideId,
+                onBack = { navController.popBackStack() },
+                onManageRequests = { rideId ->
+                    navController.navigate("rideRequests/$rideId")
+                }
+            )
         }
 
 
@@ -95,12 +219,22 @@ fun RideSharingStartScreen(navController: NavController) {
     LaunchedEffect(Unit) {
         delay(3000)
 
-
-        navController.navigate(AppRoutes.Login.route) {
-            popUpTo(AppRoutes.Splash.route) {
-                inclusive = true
+        if(SPData.getLoginStatus(context))
+        {
+            navController.navigate(AppRoutes.Home.route) {
+                popUpTo(AppRoutes.Splash.route) {
+                    inclusive = true
+                }
+            }
+        }else{
+            navController.navigate(AppRoutes.Login.route) {
+                popUpTo(AppRoutes.Splash.route) {
+                    inclusive = true
+                }
             }
         }
+
+
 
     }
 
