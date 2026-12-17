@@ -77,6 +77,8 @@ fun OfferRideScreen(
         modifier = Modifier
             .fillMaxSize()
             .imePadding()
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
