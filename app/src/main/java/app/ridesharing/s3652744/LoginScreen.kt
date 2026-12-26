@@ -85,7 +85,7 @@ fun LoginScreen(navController: NavHostController) {
                     .size(120.dp)
                     .clip(CircleShape)
                     .background(Color.White)
-                    .border(2.dp, Color.LightGray, CircleShape)
+//                    .border(2.dp, Color.LightGray, CircleShape)
                     .padding(12.dp)
             )
 
@@ -204,29 +204,29 @@ fun LoginScreen(navController: NavHostController) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Row(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Forgot Password?",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.Gray
-                )
-
-                Spacer(modifier = Modifier.width(4.dp))
-
-                Text(
-                    text = "Reset Now",
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = Purple40
-                    ),
-                    modifier = Modifier.clickable {
-                        navController.navigate(AppRoutes.ForgotPassword.route)
-                    }
-                )
-            }
+//            Row(
+//                modifier = Modifier.align(Alignment.CenterHorizontally),
+//                verticalAlignment = Alignment.CenterVertically
+//            ) {
+//                Text(
+//                    text = "Forgot Password?",
+//                    style = MaterialTheme.typography.bodyMedium,
+//                    color = Color.Gray
+//                )
+//
+//                Spacer(modifier = Modifier.width(4.dp))
+//
+//                Text(
+//                    text = "Reset Now",
+//                    style = MaterialTheme.typography.bodyMedium.copy(
+//                        fontWeight = FontWeight.Bold,
+//                        color = Purple40
+//                    ),
+//                    modifier = Modifier.clickable {
+//                        navController.navigate(AppRoutes.ForgotPassword.route)
+//                    }
+//                )
+//            }
 
             Spacer(modifier = Modifier.height(16.dp))
 

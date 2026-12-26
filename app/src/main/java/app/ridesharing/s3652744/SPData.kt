@@ -8,7 +8,7 @@ import android.content.Context
 object SPData {
 
     private const val PREF_NAME = "RIDESHARINGAPP_PREFS"
-    private const val KEY_LOGIN_STATUS = "TESTER_LOGIN_STATUS"
+    private const val KEY_LOGIN_STATUS = "LOGIN_STATUS"
     private const val DATA_STATUS = "DATA_LOGIN_STATUS"
     private const val KEY_USER_NAME = "TESTER_USERNAME"
     private const val KEY_USER_EMAIL = "TESTER_USEREMAIL"

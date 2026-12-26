@@ -43,6 +43,7 @@ import app.ridesharing.s3652744.managerides.AvailableRidesScreen
 import app.ridesharing.s3652744.managerides.MyBookingsScreen
 import app.ridesharing.s3652744.managerides.MyRidesScreen
 import app.ridesharing.s3652744.managerides.OfferRideScreen
+import app.ridesharing.s3652744.managerides.ProfileScreen
 import app.ridesharing.s3652744.managerides.RideDetailsScreen
 import app.ridesharing.s3652744.managerides.RideRequestsScreen
 import app.ridesharing.s3652744.managerides.SavedRoutesScreen
@@ -68,7 +69,8 @@ class MainActivity : ComponentActivity() {
 fun AppNavGraph() {
     val navController = rememberNavController()
 
-    val userId="user1@gmail.com"
+    val context=LocalContext.current
+    val userId= SPData.getUserEmail(context)
 
     NavHost(
         navController = navController,
@@ -118,6 +120,9 @@ fun AppNavGraph() {
                 },
                 onRideClick = { ride ->
                     // Connect to ride details when its destination is added.
+                },
+                onProfileClick = {
+                    navController.navigate(AppRoutes.Profile.route)
                 }
             )
         }
@@ -201,6 +206,23 @@ fun AppNavGraph() {
                 onBack = { navController.popBackStack() },
                 onManageRequests = { rideId ->
                     navController.navigate("rideRequests/$rideId")
+                }
+            )
+        }
+
+        composable(AppRoutes.Profile.route) {
+            ProfileScreen(
+                onBack = {
+                    navController.popBackStack()
+                },
+                onLogout = {
+                    // Clear the stored email using your AppUserData logout/clear method.
+                    navController.navigate(AppRoutes.Login.route) {
+                        popUpTo(AppRoutes.Home.route) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
                 }
             )
         }

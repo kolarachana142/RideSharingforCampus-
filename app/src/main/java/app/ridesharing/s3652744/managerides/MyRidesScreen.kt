@@ -31,6 +31,7 @@ import app.ridesharing.s3652744.RideBlue
 import app.ridesharing.s3652744.RideGray
 import app.ridesharing.s3652744.RideItem
 import app.ridesharing.s3652744.RideText
+import app.ridesharing.s3652744.SPData
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
@@ -54,7 +55,9 @@ fun MyRidesScreen(
     onBack: () -> Unit,
     onRideClick: (String) -> Unit
 ) {
-    val userId = "user1@gmail.com"
+
+    val context=LocalContext.current
+    val userId= SPData.getUserEmail(context)
 
     var postedRides by remember { mutableStateOf<List<PostedRide>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }

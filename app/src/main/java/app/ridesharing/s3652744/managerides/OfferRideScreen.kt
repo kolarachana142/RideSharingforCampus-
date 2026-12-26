@@ -28,6 +28,7 @@ import app.ridesharing.s3652744.LocationDropdownField
 import app.ridesharing.s3652744.RideBlue
 import app.ridesharing.s3652744.RideGray
 import app.ridesharing.s3652744.RideText
+import app.ridesharing.s3652744.SPData
 //import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import java.text.SimpleDateFormat
@@ -45,15 +46,10 @@ fun OfferRideScreen(
         SimpleDateFormat("dd MMM yyyy", Locale.UK)
     }
 
-//    var driverName by remember {
-//        mutableStateOf(
-//            FirebaseAuth.getInstance().currentUser?.displayName
-//                ?: FirebaseAuth.getInstance().currentUser?.email?.substringBefore("@")
-//                ?: ""
-//        )
-//    }
 
-    var driverName = "User1"
+
+
+    var driverName= SPData.getUserName(context)
 
     var pickup by remember { mutableStateOf("") }
     var destination by remember { mutableStateOf("") }

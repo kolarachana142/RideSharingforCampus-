@@ -99,7 +99,7 @@ fun RegisterScreen(navController: NavHostController) {
                     .size(120.dp)
                     .clip(CircleShape)
                     .background(Color.White)
-                    .border(2.dp, Color.LightGray, CircleShape)
+//                    .border(2.dp, Color.LightGray, CircleShape)
                     .padding(12.dp)
             )
 

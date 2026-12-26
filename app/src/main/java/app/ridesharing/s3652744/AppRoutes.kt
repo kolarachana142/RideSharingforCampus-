@@ -13,5 +13,7 @@ sealed class AppRoutes(val route: String) {
     object MyBookings : AppRoutes("my_bookings")
     object SavedRoute : AppRoutes("savedRoutes")
 
+    object Profile : AppRoutes("profile")
+
 
 }
