@@ -44,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -53,6 +54,7 @@ import app.ridesharing.s3652744.RideBackground
 import app.ridesharing.s3652744.RideBlue
 import app.ridesharing.s3652744.RideGray
 import app.ridesharing.s3652744.RideText
+import app.ridesharing.s3652744.SPData
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
@@ -76,8 +78,14 @@ fun RideDetailsScreen(
     onManageRequests: (String) -> Unit
 ) {
     val database = remember { FirebaseDatabase.getInstance().reference }
-    val userId = "user1@gmail.com"
-    val userName = "user1"
+//    val userId = "user1@gmail.com"
+    val context = LocalContext.current
+
+    val userId= SPData.getUserEmail(context)
+    val userName= SPData.getUserName(context)
+
+
+//    val userName = "user1"
 
 
     var ride by remember { mutableStateOf<Ride?>(null) }

@@ -51,6 +51,8 @@ fun OfferRideScreen(
 
     var driverName= SPData.getUserName(context)
 
+    var driverEmail= SPData.getUserEmail(context)
+
     var pickup by remember { mutableStateOf("") }
     var destination by remember { mutableStateOf("") }
     var travelDate by remember { mutableStateOf("") }
@@ -254,7 +256,7 @@ fun OfferRideScreen(
         Button(
             onClick = {
 //                val user = FirebaseAuth.getInstance().currentUser
-                val user = "user1@gmail.com"
+                val user = driverEmail
 
 //                val seatsValue = availableSeats.toIntOrNull()
 //                val costValue = cost.toIntOrNull()

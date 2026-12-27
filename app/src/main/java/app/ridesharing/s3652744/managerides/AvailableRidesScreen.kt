@@ -35,7 +35,9 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import app.ridesharing.s3652744.RideBackground
+import app.ridesharing.s3652744.SPData
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -85,6 +87,8 @@ fun AvailableRidesScreen(
     var latestFirst by remember { mutableStateOf(false) }
     var minimumSeats by remember { mutableIntStateOf(0) }
     var maximumPrice by remember(travelDate) { mutableStateOf<Float?>(null) }
+
+    var context = LocalContext.current
 
     DisposableEffect(travelDate) {
         isLoading = true
@@ -229,7 +233,8 @@ fun AvailableRidesScreen(
     var isSavingRoute by remember { mutableStateOf(false) }
     var saveMessage by remember { mutableStateOf<String?>(null) }
 
-    val userId="user1@gmail.com"
+//    val userId="user1@gmail.com"
+    val userId= SPData.getUserEmail(context)
 
     LazyColumn(
         modifier = Modifier
